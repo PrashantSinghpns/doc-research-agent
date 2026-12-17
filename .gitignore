@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+.conda/
+.gradio/
+uploads/
+*.pdf
+.vscode/
+!/tool-library.pdf
