@@ -109,3 +109,11 @@ def test_scoring():
     assert score([], "Hello", None, None) == (True, None)
     assert score(["calculator"], "4", "search_documents", 1) == (False, False)
     assert score(["search_documents"], "[tool-library.pdf, p. 2]", "search_documents", 2) == (True, True)
+
+
+@pytest.mark.parametrize("page", [1, 99])
+def test_granite_citation_spacing(page):
+    reply = AIMessage(content=f"Nine days [tool-library.pdf, p.\u202f{page}]")
+    model = ScriptedChat(call(query="loan period"), reply)
+    answer, _ = ask(build_graph([PDF], model), "Loan period?", "spacing")
+    assert answer == ("Nine days [tool-library.pdf, p. 1]" if page == 1 else NO_MATCH)

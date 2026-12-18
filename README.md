@@ -60,9 +60,18 @@ The first command writes [retrieval.md](eval/retrieval.md) without a model. The 
 
 ## Results
 
-- 22 offline pytest cases passed locally using Python 3.11, including scripted model responses and UI callbacks.
+- 24 offline pytest cases passed locally using Python 3.11, including scripted model responses and UI callbacks.
 - The correct page ranked first for 10 of 10 answerable questions on the two-page example. This measures retrieval on a small document.
-- Live tool-selection and answer-citation rates remain unmeasured. The IBM connection check is separate from this evaluation.
+- [Live watsonx evaluation](eval/results.md) with IBM Granite 4 H Small (`ibm/granite-4-h-small`) on 18 December 2026
+
+| Metric | [Original run](eval/baseline.md) | After citation spacing fix |
+| --- | ---: | ---: |
+| Exact tool selection | 12/15 (80%) | 12/15 (80%) |
+| Expected page citation present | 0/10 (0%) | 6/10 (60%) |
+
+The model sometimes used a narrow no-break space before a page number. The original checker rejected even a correct page in that format. The updated checker normalizes spacing before checking the citation against passages retrieved in the current turn. The prompts and scorer stayed the same.
+
+In the second run, three answers requested an extra file listing and four answerable questions returned the fallback. A correct page reference alone does not establish factual accuracy. For example, the answer about closing a loan adds damage-handling details beyond the question. Both runs use one fictional two-page handbook.
 
 ## Limitations
 

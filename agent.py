@@ -40,6 +40,11 @@ def current_turn(messages):
 def grounded(answer, messages):
     searches = [m.content for m in current_turn(messages)
                 if isinstance(m, ToolMessage) and m.name == "search_documents"]
+    # Granite can insert a narrow no-break space before the page number.
+    # Preserve filenames and page numbers for the evidence membership check.
+    if isinstance(answer.content, str):
+        text = re.sub(r"(, p\.)[ \u202f\u00a0]+(?=\d+\])", r"\1 ", answer.content)
+        answer = answer.model_copy(update={"content": text})
     pattern = r"\[[^\]\n]+, p\. \d+\]"
     evidence = {p.split("]", 1)[0] + "]" for result in searches
                 for p in str(result).split("\n\n") if re.match(pattern, p)}
